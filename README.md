@@ -17,13 +17,16 @@ inventario de assets, información pendiente, decision log, riesgos y criterios 
 
 ## Estado
 
-**Fase 0 — Fundación.** Todavía no se programa el ecommerce.
+**Fase 1 — Dirección visual + arquitectura de la POC.** Todavía no se programa el ecommerce.
+
+Arquitectura de las 7 escenas: [`docs/POC_PANCHOLAB.md`](docs/POC_PANCHOLAB.md).
 
 | Fase | Estado |
 |---|---|
-| 0 · Fundación | En curso |
-| 1 · POC PANCHOLAB | Pendiente de aprobación |
-| 2–7 · Producto, backend, pagos, administración | No iniciadas |
+| 0 · Fundación | Aprobada |
+| 1 · Dirección visual + arquitectura de la POC | En curso |
+| 2 · POC PANCHOLAB (implementación) | Pendiente de aprobación |
+| 3–9 · Producto, backend, pagos, administración, delivery | No iniciadas |
 
 ## Reglas base
 

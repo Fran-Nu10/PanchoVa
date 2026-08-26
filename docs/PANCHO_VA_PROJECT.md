@@ -51,27 +51,52 @@ La vara de calidad es la de un estudio digital gastronómico de primer nivel en 
 
 Este proyecto se presenta inicialmente como **demo/propuesta a los dueños**.
 
-### 2.1 Qué transformación vendemos
+> ### ⚠️ Separación obligatoria: tesis vs. hechos
+>
+> Todo lo de §2.1 y §2.2 es **tesis comercial**: una hipótesis de valor que sostiene el
+> proyecto y que sirve para orientar el diseño. **No es un hecho confirmado.**
+>
+> Está **prohibido** presentar al dueño (o escribir en la demo, en la web o en cualquier
+> material) como hechos las siguientes afirmaciones, hasta recibir información directa
+> de Pancho Va!:
+>
+> - porcentajes de comisión de los agregadores;
+> - propiedad o acceso real a los datos de sus clientes;
+> - peso real de cada plataforma en su volumen;
+> - rentabilidad o impacto en margen;
+> - porcentaje de pedidos recurrentes.
+>
+> Los hechos verificados viven en §17. La tesis vive acá. No se mezclan.
 
-No vendemos pantallas. Vendemos el pasaje de **canal alquilado** a **canal propio**.
+### 2.1 Tesis comercial (hipótesis de trabajo)
 
-**Situación observada hoy** (ver §17 para fuentes):
+No vendemos pantallas. La tesis es que Pancho Va! puede sumar un **canal propio** a los
+canales que ya usa, y que ese canal le permite construir una **relación digital directa**
+con sus clientes que hoy no tiene forma de construir.
 
-| Canal | Quién controla la transacción | Quién controla los datos del cliente | Expresión de marca |
-|---|---|---|---|
-| PedidosYa | PedidosYa | PedidosYa | Nula (ficha estándar) |
-| Rappi | Rappi | Rappi | Nula (ficha estándar) |
-| WhatsApp | Pancho Va! | Parcial, manual | Media, pero sin escala |
-| `panchova.com.uy` | Pancho Va! | — | **Inactivo: página de mantenimiento** |
+**Lo que sí está verificado** (§17.2): su sitio propio es una página de mantenimiento; su
+Linktree deriva a PedidosYa, Rappi y WhatsApp; su Instagram tenía 42.100 seguidores al
+momento de la captura.
 
-El sitio propio está caído. El Linktree de la marca — el único puente entre 42.100 seguidores y una compra — termina entregando al cliente a un marketplace de terceros.
+**Lo que es hipótesis** — y requiere confirmación de ellos:
 
-### 2.2 Los cuatro argumentos de valor
+| Hipótesis | Qué necesitamos para confirmarla |
+|---|---|
+| Existe margen recuperable en pedidos que hoy pasan por agregadores | Comisión real y volumen por canal |
+| Hoy no pueden construir base de clientes propia | Qué datos reciben efectivamente de cada plataforma |
+| Hay recompra suficiente para justificar un canal de relación | Frecuencia y ticket promedio |
+| El canal propio puede absorber volumen | Capacidad de cocina en pico |
 
-1. **Margen.** Cada pedido que hoy pasa por un agregador paga comisión. Cada pedido que pase por el canal propio, no. `[PENDIENTE DE CONFIRMAR: % de comisión real que paga Pancho Va! y volumen mensual por canal]`.
-2. **Datos.** Hoy el cliente es de PedidosYa. En el canal propio el cliente es de Pancho Va!: histórico de pedidos, frecuencia, combinaciones favoritas, recuperación de carrito, base para fidelización.
-3. **Marca.** El diferencial ("10.753 combinaciones", el humor, la cultura, `#lapeorpancheríadeluruguay`) es **imposible de expresar** dentro de un agregador. En el canal propio es el producto.
-4. **Control.** Precios, promociones, horarios, disponibilidad, lanzamientos y sorteos gestionados por ellos, sin depender de la ficha de un tercero.
+### 2.2 Los argumentos de valor (a validar con ellos)
+
+1. **Relación directa.** Un canal donde el cliente vuelve a Pancho Va!, no a un marketplace: histórico de pedidos, combinaciones favoritas, recuperación de carrito, base para fidelización. *Alcance real sujeto a confirmación.*
+2. **Marca.** Este es el argumento **más sólido y el único que no depende de datos ajenos**: el diferencial (las combinaciones, el humor, la cultura, `#lapeorpancheríadeluruguay`) no tiene dónde existir dentro de la ficha estándar de un agregador. En un canal propio es el producto.
+3. **Control.** Precios, promociones, horarios, disponibilidad, lanzamientos, sorteos y Panchostore gestionados por ellos.
+4. **Margen.** Potencialmente relevante, **pero no afirmable** hasta conocer comisiones y volumen reales.
+
+**Posicionamiento aprobado:** agregadores como **adquisición** + ecommerce propio como **canal directo de relación y recompra**. Una capa adicional, no un reemplazo.
+
+**Prohibido** venderle al dueño la fantasía de "eliminar PedidosYa/Rappi".
 
 ### 2.3 Reacción ideal del dueño
 
@@ -79,7 +104,9 @@ El sitio propio está caído. El Linktree de la marca — el único puente entre
 
 ### 2.4 Honestidad estratégica
 
-Los agregadores **no desaparecen**. Siguen siendo adquisición de clientes nuevos. La propuesta es correcta como *canal propio complementario que se queda con el cliente recurrente*, no como reemplazo total. Presentarlo como "dejá PedidosYa" sería una mala propuesta y el dueño lo va a notar.
+Los agregadores **no desaparecen**. Siguen siendo adquisición de clientes nuevos. La propuesta correcta es *canal propio complementario que construye la relación y la recompra*, no reemplazo total.
+
+Y la segunda mitad de esa honestidad: **presentar la tesis como tesis**. Frente al dueño se dice "creemos que", no "ustedes pierden X%". Él conoce sus números; nosotros no. Inventarlos destruiría la credibilidad de todo lo demás.
 
 ---
 
@@ -300,11 +327,26 @@ Cuando el 3D cumple una **función que la fotografía no puede cumplir**, típic
 - Para representar comida que ya tenemos fotografiada mejor.
 - Si cuesta performance en mobile sin aportar comprensión ni deseo.
 
-### 9.3 Posición inicial
+### 9.3 Posición vigente
 
-**Hipótesis de trabajo: la POC se resuelve sin 3D real**, con fotografía recortada en capas, profundidad, parallax y transformaciones. Se evaluará 3D solo si la POC demuestra un límite concreto que la fotografía no resuelve.
+**La POC se hace sin 3D real.** Se resuelve con fotografía recortada en capas, composición 2.5D, profundidad, perspectiva, parallax, máscaras, blur, sombras y transforms.
 
-**Estado: Pendiente de validación en la POC.**
+Queremos demostrar primero cuánto se consigue con producto fotográfico real. El principio sigue siendo 80% producto real / 20% artificio digital.
+
+**Estado: Aprobado.**
+
+### 9.4 Protocolo para proponer 3D más adelante
+
+3D no queda prohibido para el proyecto. Simplemente **no se incorpora preventivamente**. Para proponerlo hay que presentar, por escrito y para una escena concreta:
+
+1. **Problema** que resolvería;
+2. **Alternativa sin 3D** y por qué no alcanza;
+3. **Beneficio visual** concreto;
+4. **Impacto en mobile** (peso, FPS, batería);
+5. **Coste de implementación**;
+6. **Fallback** para dispositivos débiles y `prefers-reduced-motion`.
+
+Sin esos seis puntos, no se evalúa. Lo mismo aplica a GSAP, Three.js, React Three Fiber y WebGL.
 
 ---
 
@@ -405,7 +447,7 @@ El repositorio está **vacío**: sin commits, sin ramas remotas, sin código, si
 
 Esto significa que **elegimos el stack desde cero**, sin deuda.
 
-### 13.2 Stack preferido (pendiente de aprobación)
+### 13.2 Stack aprobado
 
 | Capa | Elección propuesta | Justificación |
 |---|---|---|
@@ -413,12 +455,24 @@ Esto significa que **elegimos el stack desde cero**, sin deuda.
 | Lenguaje | TypeScript estricto | Catálogo, variantes y reglas de combinación tipadas |
 | Estilos | Tailwind CSS | Velocidad de iteración manteniendo un sistema de tokens |
 | Motion | Motion / Framer Motion | Cubre la mayoría del motion de interfaz |
-| Motion avanzado | GSAP **solo** donde aporte control superior (timelines de scroll complejos) | No se agrega por defecto |
-| 3D | Three.js / React Three Fiber **solo** donde el 3D esté justificado (§9) | No se agrega por defecto |
+| Motion avanzado | GSAP — **NO por ahora** | Se evalúa solo con el protocolo de §9.4 |
+| 3D / WebGL | Three.js, React Three Fiber, WebGL — **NO por ahora** | Se evalúan solo con el protocolo de §9.4 |
 | Datos | Data provider local abstraído | Migración futura a backend sin tocar la UI |
 | Backend | Supabase — **fase posterior** | No en la fase visual |
 | Pagos | Mercado Pago — **fase posterior** | No en la fase visual |
 | Deploy | Vercel | — |
+
+**Aprobado:** Next.js · TypeScript estricto · Tailwind CSS · Motion.
+
+**No por ahora:** GSAP · Three.js · React Three Fiber · WebGL. No quedan prohibidos para el proyecto; no se incorporan hasta encontrar una limitación concreta que lo justifique, vía el protocolo de §9.4.
+
+### 13.2.1 Caja de herramientas visual aprobada
+
+La POC debe resolverse con:
+
+fotografía real · PNG/WebP/AVIF con transparencia cuando corresponda · composición multicapa · transforms · perspectiva · profundidad · parallax · máscaras · blur · sombras · Motion · animación ligada a scroll cuando aporte.
+
+**La comida debe mantenerse fotográfica y apetecible.** Ese es el límite que ninguna técnica puede cruzar.
 
 **Regla:** no se agregan librerías porque estén de moda. Cada dependencia se justifica.
 
@@ -469,14 +523,16 @@ Se ubica en la raíz mientras no exista framework. Al scaffoldear la app se deci
 
 | Fase | Nombre | Contenido | Estado |
 |---|---|---|---|
-| **0** | **Fundación** | Auditoría del repo, investigación acotada, documento rector, decision log, inventario de assets, lista de pedidos al dueño, alcance de la POC | **En curso** |
-| 1 | POC PANCHOLAB | Prueba visual concentrada de 7 escenas (§15). Determina si la dirección funciona | Pendiente de aprobación |
-| 2 | Sistema de diseño + carta | Tokens, componentes, catálogo real, categorías, fichas de producto | No iniciada |
-| 3 | Configurador completo | Reglas reales de combinación, recargos, variantes, combos | No iniciada |
-| 4 | Carrito + checkout | Carrito persistente, retiro/delivery, datos mínimos, confirmación | No iniciada |
-| 5 | Backend | Supabase, catálogo administrable, pedidos | No iniciada |
-| 6 | Pagos | Mercado Pago | No iniciada |
-| 7 | Administración | Pedidos, estados, productos, disponibilidad, promociones, métricas | No iniciada |
+| **0** | **Fundación** | Auditoría del repo, investigación acotada, documento rector, decision log, inventario de assets, lista de pedidos al dueño, alcance de la POC | **Aprobada** (2026-08-26) |
+| **1** | **Dirección visual + arquitectura de la POC** | Arquitectura exacta de las 7 escenas, qué ocurre visualmente en cada una, cómo se conectan, la transición crítica, assets por escena, estructura de componentes, criterios de éxito y riesgos técnicos. **Sin escribir código.** | **En curso** |
+| 2 | POC PANCHOLAB (implementación) | Construcción de las 7 escenas. Determina si la dirección funciona | Pendiente de aprobación de la Fase 1 |
+| 3 | Sistema de diseño + carta | Tokens, componentes, catálogo real, categorías, fichas de producto | No iniciada |
+| 4 | Configurador completo | Reglas reales de combinación, recargos, variantes, combos | No iniciada |
+| 5 | Carrito + checkout | Carrito persistente, retiro/delivery, datos mínimos, confirmación | No iniciada |
+| 6 | Backend | Supabase, catálogo administrable, pedidos | No iniciada |
+| 7 | Pagos | Mercado Pago | No iniciada |
+| 8 | Administración | Pedidos, estados, productos, disponibilidad, promociones, métricas | No iniciada |
+| 9 | Operación de delivery | Zonas, tarifas, geocoding, logística, tracking | No iniciada |
 
 **No se pasa automáticamente de una fase a la siguiente.** Cada fase requiere aprobación explícita.
 
@@ -484,20 +540,32 @@ Se ubica en la raíz mientras no exista framework. Al scaffoldear la app se deci
 
 ## 15. ALCANCE ACTUAL
 
-### 15.1 Ahora (Fase 0)
+### 15.1 Fase 0 — Fundación (cerrada)
 
-- Auditoría del repositorio. **Hecho.**
-- Investigación pública acotada. **Hecho.**
-- `docs/PANCHO_VA_PROJECT.md`. **Hecho.**
-- Decision Log. **Hecho.**
-- Inventario de assets existentes y faltantes. **Hecho.**
-- Lista de información a solicitar al dueño. **Hecho.**
-- Definición del alcance de la POC. **Hecho** (§15.2).
-- Convención de carpetas de assets. **Hecho.**
+Auditoría del repositorio · investigación pública acotada · documento rector · Decision Log · inventario de assets · lista de información a solicitar · alcance de la POC · convención de carpetas de assets.
 
-**No se programa el ecommerce en esta fase.**
+**Estado: aprobada el 2026-08-26.**
 
-### 15.2 Alcance definido de la POC PANCHOLAB (Fase 1, pendiente de aprobación)
+### 15.1.1 Ahora (Fase 1 — Dirección visual + arquitectura de la POC)
+
+Documento de arquitectura de la POC, sin escribir código:
+
+1. Arquitectura exacta de las siete escenas.
+2. Qué ocurre visualmente en cada una.
+3. Cómo se conectan.
+4. La transición crítica `animación → configurador`, definida al detalle.
+5. Assets que necesita cada escena.
+6. Clasificación de assets: disponibles / públicos utilizables provisionalmente / a crear / placeholders inevitables.
+7. Estructura inicial de páginas y componentes, sin implementarla.
+8. Qué debe estar terminado para considerar exitosa la POC.
+9. Riesgos técnicos identificados antes de escribir código.
+10. Diseño mobile 390×844 concebido desde cero para touch, no como reducción de desktop.
+
+**Entregable:** [`docs/POC_PANCHOLAB.md`](POC_PANCHOLAB.md).
+
+**No se programa la POC en esta fase.** Requiere aprobación explícita.
+
+### 15.2 Alcance aprobado de la POC PANCHOLAB (Fase 2)
 
 La POC **no es la home completa**. Es una demostración concentrada, en una sola ruta, de que PANCHOLAB funciona como experiencia de compra.
 
@@ -519,6 +587,18 @@ Siete escenas encadenadas:
 
 **La POC usa datos de demostración explícitamente marcados como tales.** Ningún precio ni producto real sin confirmar.
 
+**Estado: alcance aprobado el 2026-08-26.** La arquitectura detallada de estas siete escenas vive en [`docs/POC_PANCHOLAB.md`](POC_PANCHOLAB.md).
+
+### 15.3 Retiro / Delivery en la POC
+
+La demo debe comunicar que estamos diseñando un ecommerce completo, y para eso necesita mostrar la elección **Retiro / Delivery**.
+
+**Sí entra en la POC:** el selector conceptual y su efecto en la interfaz del carrito.
+
+**No entra en la POC:** zonas reales, tarifas, geocoding, repartidores, tracking y cualquier lógica logística. El flujo de delivery queda como **flujo demo** y se rotula `[PENDIENTE DE DEFINICIÓN OPERATIVA]`.
+
+El riesgo operativo del delivery propio sigue vigente y documentado en §21.4. Su arquitectura real pertenece a la Fase 9.
+
 ---
 
 ## 16. FUERA DE ALCANCE
@@ -532,7 +612,7 @@ No estamos construyendo todavía:
 - Mercado Pago o cualquier pasarela de pago.
 - Panel de administración.
 - Gestión de stock.
-- Zonas y tarifas de delivery.
+- Operación real de delivery: zonas, tarifas, geocoding, repartidores, logística.
 - Seguimiento de pedido.
 - Programa de fidelización.
 - Panchostore (merch).
@@ -540,8 +620,11 @@ No estamos construyendo todavía:
 - Multi-idioma.
 - SEO avanzado / analítica.
 - Integración con el sistema de pedidos actual del local.
+- Checkout (la POC termina en el carrito, escena 7).
 
 Todo esto está contemplado en la arquitectura (§13) para no bloquearlo. Ninguno se implementa ahora.
+
+**Matiz sobre delivery:** el *selector* Retiro/Delivery sí entra en la POC como elemento conceptual (§15.3). Lo que queda fuera es la operación real detrás de él.
 
 ---
 
@@ -680,6 +763,27 @@ Todo lo siguiente está `[PENDIENTE DE CONFIRMAR]` y debe solicitarse antes de u
 
 Único material de referencia disponible hoy: la captura de pantalla del perfil de Instagram provista por el equipo. **Es referencia de dirección, no es un asset utilizable en producción.**
 
+### 19.1.1 Estrategia provisional de assets para la POC (aprobada 2026-08-26)
+
+**Por ahora NO contactamos al dueño.** Queremos construir suficiente visión antes de pedirle material. La POC se hace con una estrategia provisional, en este orden de prioridad:
+
+| Prioridad | Fuente | Uso |
+|---|---|---|
+| 1 | Assets oficiales públicos de Pancho Va! que sirvan para prototipado | Preferente siempre |
+| 2 | Fotografías reales de producto disponibles públicamente | Cuando (1) no alcance |
+| 3 | Derivados controlados para la demo (recortes, ajustes, composición) | Generados desde (1) o (2), nunca inventados |
+| 4 | Placeholders explícitos | Solo cuando falte material |
+
+**Prohibido, sin excepción:** inventar productos, ingredientes, toppings, configuraciones, precios o promociones.
+
+**Prohibido:** presentar un producto artificial como si fuera fotografía oficial de Pancho Va!.
+
+**Obligatorio:** si un asset no permite representar fielmente una interacción, se marca como **provisional**.
+
+**Requisito de arquitectura:** la arquitectura visual debe permitir reemplazar después los assets demo por fotografía profesional original **sin reconstruir los componentes**. Cada capa se define por su rol semántico (`pan`, `salchicha`, `gusto`, `salsa`), no por el archivo concreto que la ocupa hoy.
+
+**Trazabilidad:** cada asset lleva un estado (`oficial` · `público-provisional` · `derivado` · `placeholder`). El detalle operativo y el mecanismo para auditarlo están en [`docs/POC_PANCHOLAB.md`](POC_PANCHOLAB.md).
+
 ### 19.2 Assets faltantes — lista concreta a solicitar
 
 **Branding**
@@ -701,7 +805,25 @@ Todo lo siguiente está `[PENDIENTE DE CONFIRMAR]` y debe solicitarse antes de u
 - [ ] Opciones veganas/vegetales
 - [ ] Producto "exagerado" tipo publicitario
 
-> **Nota técnica:** el nivel de detalle de la escena 2 de la POC (construcción por capas) depende directamente de tener **ingredientes fotografiados por separado**. Si ese material no existe, es la primera producción fotográfica a coordinar, o hay que adaptar la escena. Es la dependencia crítica del proyecto.
+> **Nota técnica:** el nivel de detalle de la escena 2 de la POC (construcción por capas) depende directamente de tener **ingredientes fotografiados por separado**. Es la dependencia crítica del proyecto.
+>
+> **Decisión vigente:** no se pide todavía. La POC se resuelve con la estrategia provisional de §19.1.1 y con el alcance de capas que esos assets permitan. La producción fotográfica se solicita **después** de la demo, cuando tengamos visión suficiente para justificar el pedido.
+
+### 19.2.1 Producción fotográfica a solicitar para pasar de POC a producción
+
+Documentado ahora, solicitado después de la demo. Fotografías independientes de:
+
+- pan
+- salchicha
+- toppings
+- salsas
+- ingredientes
+- producto armado
+- packaging
+- manos / interacción
+- cocina / local
+
+El desglose por escena — qué necesita cada una y con qué precisión — está en [`docs/POC_PANCHOLAB.md`](POC_PANCHOLAB.md).
 
 **Media**
 - [ ] Fotos de local (exterior, interior, barra de gustos, cocina)
@@ -803,37 +925,82 @@ Todo lo siguiente está `[PENDIENTE DE CONFIRMAR]` y debe solicitarse antes de u
 
 **2026-08-26 — Stack técnico**
 
-- **Decisión propuesta:** Next.js estable + TypeScript estricto + Tailwind CSS + Motion/Framer Motion. GSAP y R3F solo si se justifican. Supabase, Mercado Pago y Vercel en fases posteriores.
+- **Decisión:** **Next.js + TypeScript estricto + Tailwind CSS + Motion.** Supabase, Mercado Pago y Vercel en fases posteriores.
 - **Motivo:** el repositorio está vacío, no hay stack previo que respetar. Estas herramientas cubren el alcance sin agregar peso innecesario.
-- **Impacto:** define el scaffolding de la Fase 1.
-- **Estado:** **Pendiente de aprobación**
+- **Impacto:** define el scaffolding de la implementación de la POC.
+- **Estado:** **Aprobada**
+
+---
+
+**2026-08-26 — Sin GSAP, Three.js, React Three Fiber ni WebGL por ahora**
+
+- **Decisión:** no se incorporan a la POC. **No quedan prohibidos** para el proyecto: no se incorporan hasta encontrar una limitación concreta que lo justifique, presentada con el protocolo de §9.4.
+- **Motivo:** primero queremos demostrar cuánto se consigue con fotografía real y composición 2.5D. Cada una de esas librerías tiene un coste en peso, complejidad y performance móvil que hoy no está justificado.
+- **Impacto:** la POC se resuelve con fotografía real, PNG/WebP/AVIF con transparencia, composición multicapa, transforms, perspectiva, profundidad, parallax, máscaras, blur, sombras, Motion y animación ligada a scroll. La comida se mantiene fotográfica y apetecible.
+- **Estado:** **Aprobada**
 
 ---
 
 **2026-08-26 — Interacción HERO (animación que se convierte en interfaz)**
 
-- **Decisión propuesta:** el hero presenta un pancho protagonista que se construye por capas y luego **se transforma en el configurador**, sin corte entre narrativa e interfaz.
+- **Decisión:** la interacción crítica del proyecto es `experiencia narrativa → transformación → ecommerce real`, **sin corte artificial entre el hero y el configurador**.
 - **Motivo:** es el único momento donde el diferencial del negocio y el impacto de la demo coinciden.
-- **Impacto:** es el riesgo técnico y creativo principal del proyecto. Se valida en la POC.
-- **Estado:** **Pendiente** (dirección a investigar, no aprobada)
+- **Impacto:** es el riesgo técnico y creativo principal. Condiciona toda la arquitectura de componentes: obliga a un escenario de producto único y persistente que nunca se desmonta.
+- **Estado:** **Aprobada como principio.** El diseño concreto se define en la Fase 1 y se aprueba junto con ella.
 
 ---
 
 **2026-08-26 — Uso de 3D**
 
-- **Decisión propuesta:** resolver la POC sin 3D real, usando fotografía recortada en capas, profundidad y transformaciones. Evaluar 3D solo ante un límite concreto que la fotografía no resuelva.
-- **Motivo:** el principio 80/20 y el costo en performance móvil.
-- **Impacto:** evita cargar R3F/Three.js sin necesidad demostrada.
-- **Estado:** **Pendiente de validación en la POC**
+- **Decisión:** **la POC inicial se hace sin 3D real.** Se resuelve con producto fotográfico real y composición 2.5D.
+- **Motivo:** demostrar primero cuánto se consigue con fotografía real. Se mantiene el principio 80% producto real / 20% artificio digital, y se evita el coste en performance móvil.
+- **Impacto:** si más adelante se detecta una escena donde el 3D produzca una mejora sustancial, se propone con los seis puntos del protocolo de §9.4 (problema, alternativa sin 3D, beneficio visual, impacto en mobile, coste, fallback). **No se introduce preventivamente.**
+- **Estado:** **Aprobada**
 
 ---
 
-**2026-08-26 — Alcance de la POC PANCHOLAB (Fase 1)**
+**2026-08-26 — Alcance de la POC PANCHOLAB**
 
-- **Decisión propuesta:** la Fase 1 es una POC de 7 escenas en una sola ruta (§15.2), no la home completa.
+- **Decisión:** la POC son **7 escenas en una sola ruta** (§15.2), no la home completa. Debe ser una experiencia corta pero extraordinariamente pulida que permita: entrar · descubrir el producto · verlo construirse · transformar esa experiencia en interfaz · configurarlo · agregarlo al carrito · comprobar que detrás del espectáculo existe un ecommerce real.
 - **Motivo:** validar la dirección con el mínimo trabajo posible antes de construir el producto.
-- **Impacto:** define exactamente qué se programa a continuación.
-- **Estado:** **Pendiente de aprobación**
+- **Impacto:** define exactamente qué se programa. La POC **no** debe convertirse todavía en una home completa.
+- **Estado:** **Aprobada**
+
+---
+
+**2026-08-26 — Fase 0 cerrada; se inserta Fase 1 intermedia antes de programar**
+
+- **Decisión:** la Fase 0 queda aprobada. Antes de implementar la POC se ejecuta una **Fase 1 — Dirección visual + arquitectura de la POC**, sin escribir código, con entregable en `docs/POC_PANCHOLAB.md`.
+- **Motivo:** la transición crítica y el mobile no se pueden improvisar durante la implementación. Definirlos antes reduce el riesgo de reconstruir componentes a mitad de camino.
+- **Impacto:** el roadmap se renumera (§14). La implementación de la POC pasa a ser Fase 2.
+- **Estado:** **Aprobada**
+
+---
+
+**2026-08-26 — Separación entre tesis comercial y hechos confirmados**
+
+- **Decisión:** el posicionamiento aprobado es *agregadores como adquisición + ecommerce propio como canal directo de relación y recompra*. Pero **no se afirman como hechos** los porcentajes de comisión, la propiedad o acceso a los datos, el peso real de cada plataforma, la rentabilidad ni el porcentaje de pedidos recurrentes. Todo eso requiere información directa de Pancho Va!.
+- **Motivo:** el dueño conoce sus números. Presentarle cifras inventadas o inferidas como hechos destruiría la credibilidad de toda la propuesta.
+- **Impacto:** §2 se reescribió separando explícitamente tesis (hipótesis) de hechos verificados (§17). Prohibido vender la fantasía de "eliminar PedidosYa/Rappi".
+- **Estado:** **Aprobada**
+
+---
+
+**2026-08-26 — Estrategia provisional de assets (sin contactar al dueño todavía)**
+
+- **Decisión:** por ahora **no se contacta al dueño**. La POC usa, en orden de prioridad: assets oficiales públicos de Pancho Va! aptos para prototipado · fotografías reales de producto disponibles públicamente · derivados controlados para la demo · placeholders explícitos. La producción fotográfica original se solicita **después** de la demo.
+- **Motivo:** construir suficiente visión antes de pedirle material.
+- **Impacto:** prohibido inventar productos, ingredientes, toppings, configuraciones, precios o promociones, y prohibido presentar producto artificial como fotografía oficial. Todo asset que no represente fielmente una interacción se marca como provisional. **La arquitectura visual debe permitir sustituir los assets demo por fotografía profesional sin reconstruir los componentes.** Ver §19.1.1.
+- **Estado:** **Aprobada**
+
+---
+
+**2026-08-26 — Delivery conceptual en la POC, operación fuera de alcance**
+
+- **Decisión:** la POC muestra el selector **Retiro / Delivery** porque la demo debe comunicar que estamos diseñando un ecommerce completo. El flujo de delivery queda como **flujo demo**, rotulado `[PENDIENTE DE DEFINICIÓN OPERATIVA]`.
+- **Motivo:** transmitir alcance de producto sin comprometerse con una operación logística que todavía no está definida ni validada con ellos.
+- **Impacto:** **no se implementan** zonas reales, tarifas, geocoding, repartidores, tracking ni lógica logística. Eso pasa a Fase 9. El riesgo operativo sigue documentado en §21.4.
+- **Estado:** **Aprobada**
 
 ---
 

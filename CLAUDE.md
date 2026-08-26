@@ -5,6 +5,9 @@
 **Antes de comenzar cualquier tarea importante de este proyecto, leé
 [`docs/PANCHO_VA_PROJECT.md`](docs/PANCHO_VA_PROJECT.md) completo.**
 
+Si la tarea toca la POC, leé además
+[`docs/POC_PANCHOLAB.md`](docs/POC_PANCHOLAB.md) — arquitectura de las 7 escenas.
+
 Ese archivo es la fuente de verdad y **tiene prioridad sobre tus propias suposiciones**.
 Define qué estamos construyendo, para quién, por qué, cómo debe sentirse, qué decisiones
 ya fueron tomadas y qué no debemos hacer.
@@ -35,9 +38,17 @@ central, feature, regla UX o cambio de alcance.
    `assets/originals` es intocable; los derivados van a `assets/derived`.
 
 4. **Fases:** no se pasa de una fase a la siguiente sin aprobación explícita.
-   Fase actual: **0 — Fundación**. Todavía no se programa el ecommerce.
+   Fase actual: **1 — Dirección visual + arquitectura de la POC**. Todavía no se programa.
 
-5. **No afirmar** "terminado", "funciona", "verificado", "responsive", "accesible" u
+5. **Stack aprobado:** Next.js · TypeScript estricto · Tailwind CSS · Motion.
+   **NO por ahora:** GSAP, Three.js, React Three Fiber, WebGL. No están prohibidos:
+   se incorporan solo con el protocolo de §9.4 del documento rector.
+
+6. **Tesis ≠ hechos.** Nunca afirmar como hechos porcentajes de comisión, propiedad de
+   datos, peso de cada plataforma, rentabilidad ni recompra. Requieren información
+   directa de Pancho Va!. Ver §2 del documento rector.
+
+7. **No afirmar** "terminado", "funciona", "verificado", "responsive", "accesible" u
    "optimizado" sin haberlo comprobado realmente.
 
 ## Git
