@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   PANCHO VA! — tokens del sistema visual aprobado (design/pancho-va-flagship-v1)
+   Los valores salen literalmente del diseño. No inventar variantes nuevas.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Negros y tintas */
+  --color-boveda: #0b0a08; /* fondo fuera del frame */
+  --color-negro: #0d0b08; /* header, secciones oscuras */
+  --color-negro-2: #14110d; /* superficie oscura elevada (cards merch) */
+  --color-tinta: #1a1712; /* texto y bordes sobre papel */
+  --color-borde-oscuro: #2a2723;
+  --color-borde-oscuro-2: #3a3833;
+
+  /* Papeles */
+  --color-papel: #e4d9c0; /* fondo general */
+  --color-papel-claro: #f6f0e2; /* tarjetas tipo papel, polaroid */
+  --color-hueso: #efe7d6; /* texto sobre negro */
+
+  /* Acentos — vienen de la comida y del packaging */
+  --color-mostaza: #f2a61d; /* CTA primario */
+  --color-mostaza-hover: #ffb937;
+  --color-salsa: #b4341f; /* marca / alertas */
+  --color-queso: #f5c64f; /* highlights */
+  --color-verde: #7db643; /* veggie / confirmación */
+
+  /* Metales — texto secundario */
+  --color-metal: #9c968a;
+  --color-metal-oscuro: #6b6353;
+
+  /* Tipografía */
+  --font-gotica: var(--font-pirata), serif;
+  --font-funcional: var(--font-barlow), 'Barlow Condensed', sans-serif;
+  --font-marker: var(--font-marker-face), cursive;
+
+  /* Radio: 0 en todo el sitio. Sin esquinas SaaS. */
+  --radius-none: 0px;
+}
+
+/* --- Motion: vocabulario cerrado. No introducir curvas nuevas por sección. --- */
+
+/* ATERRIZAJE — la constante de entrada del sistema. */
+@keyframes aterrizaje {
+  from {
+    transform: translateY(-120px) scale(1.14) rotate(-7deg);
+    filter: blur(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-2deg);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility anim-aterrizaje {
+  animation: aterrizaje 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@utility anim-flotar {
+  animation: flotar 2.8s ease-in-out infinite;
+}
+
+@utility anim-sheet-up {
+  animation: sheetUp 0.3s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+
+@utility anim-marquee {
+  animation: marquee 16s linear infinite;
+}
+
+@utility anim-fade-in {
+  animation: fadeIn 0.25s both;
+}
+
+/* Números tabulares — precio y cualquier cifra en columna. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbars ocultas: las tiras horizontales se navegan con el dedo. */
+@utility sin-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-boveda);
+    font-family: var(--font-funcional);
+  }
+
+  /* Radio 0 en todo el sitio, sin excepciones (decisión visual §7). */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0;
+  }
+
+  ::selection {
+    background: var(--color-mostaza);
+    color: #000;
+  }
+
+  /* Foco visible propio — nunca el anillo azul del navegador. */
+  :focus-visible {
+    outline: 2px solid var(--color-mostaza);
+    outline-offset: 2px;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: inherit;
+    cursor: pointer;
+  }
+
+  input {
+    font: inherit;
+  }
+}
+
+@layer components {
+  /*
+   * CTA físico: la sombra dura se hunde al presionar. Un botón plano sin este
+   * feedback no pertenece al sistema.
+   */
+  .cta {
+    transform: translate(0, 0);
+  }
+
+  .cta:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: none !important;
+  }
+
+  .cta:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+/* Los loops decorativos se suprimen; el feedback funcional se mantiene. */
+@media (prefers-reduced-motion: reduce) {
+  .anim-flotar,
+  .anim-marquee {
+    animation: none !important;
+  }
+
+  .anim-aterrizaje,
+  .anim-sheet-up,
+  .anim-fade-in {
+    animation-duration: 0.01ms !important;
+  }
+}

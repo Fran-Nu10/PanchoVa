@@ -38,7 +38,9 @@ central, feature, regla UX o cambio de alcance.
    `assets/originals` es intocable; los derivados van a `assets/derived`.
 
 4. **Fases:** no se pasa de una fase a la siguiente sin aprobación explícita.
-   Fase actual: **1 — Dirección visual + arquitectura de la POC**. Todavía no se programa.
+   Fase actual: **2 — Ecommerce flagship (implementación)**, aprobada el 2026-08-28.
+   Mobile 390 implementado; el desktop 1440 es el siguiente paso. Backend, pagos,
+   administración y delivery (Fases 6–9) siguen sin aprobar: no se empiezan.
 
 5. **Stack aprobado:** Next.js · TypeScript estricto · Tailwind CSS · Motion.
    **NO por ahora:** GSAP, Three.js, React Three Fiber, WebGL. No están prohibidos:

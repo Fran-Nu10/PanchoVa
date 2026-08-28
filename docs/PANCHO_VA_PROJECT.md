@@ -5,8 +5,8 @@
 |---|---|
 | **Proyecto** | Pancho Va! Ecommerce Premium |
 | **Cliente objetivo** | Pancho Va! Uruguay (`@panchova_uy`) |
-| **Estado** | Fase 0 — Fundación |
-| **Última actualización** | 2026-08-26 |
+| **Estado** | Fase 2 — Ecommerce flagship (implementación) |
+| **Última actualización** | 2026-08-28 |
 | **Repositorio** | `Fran-Nu10/PanchoVa` |
 | **Rama de desarrollo** | `claude/pancho-va-ecommerce-j17qq3` |
 
@@ -443,9 +443,9 @@ La sensación premium desaparece si el ecommerce funciona mal.
 
 ### 13.1 Estado actual del repositorio
 
-El repositorio está **vacío**: sin commits, sin ramas remotas, sin código, sin dependencias, sin assets. No hay stack previo que respetar ni trabajo de terceros que preservar. Ver §17.1.
+El repositorio arrancó **vacío** (sin código, dependencias ni assets), así que **elegimos el stack desde cero**, sin deuda. Ver §17.1.
 
-Esto significa que **elegimos el stack desde cero**, sin deuda.
+**Estado a 2026-08-28:** la app existe. Next.js (App Router) + TypeScript estricto + Tailwind + Motion, con el diseño flagship implementado en `src/` y la fotografía en `assets/originals/design-handoff/` + `public/assets/`. Ver el Decision Log del 2026-08-28.
 
 ### 13.2 Stack aprobado
 
@@ -524,11 +524,8 @@ Se ubica en la raíz mientras no exista framework. Al scaffoldear la app se deci
 | Fase | Nombre | Contenido | Estado |
 |---|---|---|---|
 | **0** | **Fundación** | Auditoría del repo, investigación acotada, documento rector, decision log, inventario de assets, lista de pedidos al dueño, alcance de la POC | **Aprobada** (2026-08-26) |
-| **1** | **Dirección visual + arquitectura de la POC** | Arquitectura exacta de las 7 escenas, qué ocurre visualmente en cada una, cómo se conectan, la transición crítica, assets por escena, estructura de componentes, criterios de éxito y riesgos técnicos. **Sin escribir código.** | **En curso** |
-| 2 | POC PANCHOLAB (implementación) | Construcción de las 7 escenas. Determina si la dirección funciona | Pendiente de aprobación de la Fase 1 |
-| 3 | Sistema de diseño + carta | Tokens, componentes, catálogo real, categorías, fichas de producto | No iniciada |
-| 4 | Configurador completo | Reglas reales de combinación, recargos, variantes, combos | No iniciada |
-| 5 | Carrito + checkout | Carrito persistente, retiro/delivery, datos mínimos, confirmación | No iniciada |
+| **1** | **Dirección visual + arquitectura de la POC** | Arquitectura exacta de las 7 escenas, qué ocurre visualmente en cada una, cómo se conectan, la transición crítica, assets por escena, estructura de componentes, criterios de éxito y riesgos técnicos. **Sin escribir código.** | **Aprobada** (2026-08-28) |
+| **2** | **Ecommerce flagship (implementación)** | Home de 15 secciones, carta, categoría, producto/configurador, Armá el tuyo, carrito, checkout, locales y Store. Absorbe las 7 escenas de la POC y lo que eran las Fases 3–5 | **En curso** — mobile 390 hecho; desktop 1440 pendiente |
 | 6 | Backend | Supabase, catálogo administrable, pedidos | No iniciada |
 | 7 | Pagos | Mercado Pago | No iniciada |
 | 8 | Administración | Pedidos, estados, productos, disponibilidad, promociones, métricas | No iniciada |
@@ -561,9 +558,13 @@ Documento de arquitectura de la POC, sin escribir código:
 9. Riesgos técnicos identificados antes de escribir código.
 10. Diseño mobile 390×844 concebido desde cero para touch, no como reducción de desktop.
 
-**Entregable:** [`docs/POC_PANCHOLAB.md`](POC_PANCHOLAB.md).
+**Entregable:** [`docs/POC_PANCHOLAB.md`](POC_PANCHOLAB.md). **Fase cerrada el 2026-08-28.**
 
-**No se programa la POC en esta fase.** Requiere aprobación explícita.
+### 15.1.2 Ahora (Fase 2 — Ecommerce flagship)
+
+Implementación en código del diseño aprobado. Hecho: mobile 390 completo (home de 15 secciones, `/carta`, `/carta/[categoria]`, `/producto/[slug]`, `/arma-el-tuyo`, carrito, `/checkout`, `/locales`, `/store`). Pendiente: desktop 1440 y tablet.
+
+Las siete escenas de §15.2 siguen siendo el corazón de la experiencia, pero ya no viven en una ruta única.
 
 ### 15.2 Alcance aprobado de la POC PANCHOLAB (Fase 2)
 
@@ -605,8 +606,6 @@ El riesgo operativo del delivery propio sigue vigente y documentado en §21.4. S
 
 No estamos construyendo todavía:
 
-- La home completa ni el resto de las rutas.
-- La carta completa.
 - Cuentas de usuario / login.
 - Supabase o cualquier backend.
 - Mercado Pago o cualquier pasarela de pago.
@@ -615,16 +614,16 @@ No estamos construyendo todavía:
 - Operación real de delivery: zonas, tarifas, geocoding, repartidores, logística.
 - Seguimiento de pedido.
 - Programa de fidelización.
-- Panchostore (merch).
 - Multi-local con disponibilidad real.
 - Multi-idioma.
 - SEO avanzado / analítica.
 - Integración con el sistema de pedidos actual del local.
-- Checkout (la POC termina en el carrito, escena 7).
 
 Todo esto está contemplado en la arquitectura (§13) para no bloquearlo. Ninguno se implementa ahora.
 
-**Matiz sobre delivery:** el *selector* Retiro/Delivery sí entra en la POC como elemento conceptual (§15.3). Lo que queda fuera es la operación real detrás de él.
+**Matiz sobre delivery:** el *selector* Retiro/Delivery sí está implementado como elemento conceptual (§15.3). Lo que queda fuera es la operación real detrás de él.
+
+**Corregido el 2026-08-28:** la home completa, la carta, el checkout y **Panchostore (merch)** salieron de esta lista — están implementados. El checkout es foundation visual: no hay pasarela ni pedido real.
 
 ---
 
@@ -1000,6 +999,27 @@ El desglose por escena — qué necesita cada una y con qué precisión — est�
 - **Decisión:** la POC muestra el selector **Retiro / Delivery** porque la demo debe comunicar que estamos diseñando un ecommerce completo. El flujo de delivery queda como **flujo demo**, rotulado `[PENDIENTE DE DEFINICIÓN OPERATIVA]`.
 - **Motivo:** transmitir alcance de producto sin comprometerse con una operación logística que todavía no está definida ni validada con ellos.
 - **Impacto:** **no se implementan** zonas reales, tarifas, geocoding, repartidores, tracking ni lógica logística. Eso pasa a Fase 9. El riesgo operativo sigue documentado en §21.4.
+- **Estado:** **Aprobada**
+
+---
+
+**2026-08-28 — Se implementa el ecommerce flagship completo; la POC de 7 escenas queda absorbida**
+
+- **Decisión:** la Fase 1 cierra y se implementa en código el diseño aprobado en Claude Design (`design/pancho-va-flagship-v1`): home de 15 secciones, `/carta`, `/carta/[categoria]`, `/producto/[slug]`, `/arma-el-tuyo`, carrito, `/checkout`, `/locales` y **PANCHOVA STORE** (merch). Mobile 390 primero; el desktop 1440 queda para la pasada siguiente.
+- **Motivo:** el usuario aprobó explícitamente el diseño flagship para pasar a implementación. El alcance validado creció por encima de la POC de 7 escenas definida en §15.2: esas siete escenas siguen existiendo, pero como parte de un ecommerce navegable en vez de una ruta única.
+- **Impacto:**
+  - El roadmap (§14) se reordena: las Fases 2–5 se ejecutan juntas como **Fase 2 · Ecommerce flagship (implementación)**. Backend, pagos, administración y delivery (Fases 6–9) **no** cambian de estado.
+  - §16 se corrige: **Panchostore (merch)** y **checkout** dejan de estar fuera de alcance. Siguen fuera: cuentas de usuario, backend, pasarela de pago, administración, stock, operación de delivery, tracking, fidelización, multi-local con disponibilidad real, multi-idioma y SEO avanzado.
+  - Ninguna regla dura se relaja. Todos los precios siguen siendo `$---`, los gustos siguen siendo roles genéricos (`GUSTO 01`…) y el checkout es foundation visual sin pedido real.
+- **Estado:** **Aprobada**
+
+---
+
+**2026-08-28 — Precio como tipo, no como número**
+
+- **Decisión:** en la capa de datos, `Precio` es una unión discriminada (`{ estado: 'pendiente' } | { estado: 'confirmado', valor, moneda }`), no un `number`. Mientras no exista la carta oficial, el único valor construible es `pendiente`, que la UI renderiza como `$---`.
+- **Motivo:** la regla dura #1 (nunca inventar información comercial) se cumplía hasta ahora por disciplina. Con el catálogo en código conviene que la haga cumplir el compilador: escribir un precio exige tener el dato confirmado.
+- **Impacto:** el mismo criterio aplica a `Recargo`. Cuando llegue la carta real se completan los valores sin tocar ningún componente.
 - **Estado:** **Aprobada**
 
 ---
