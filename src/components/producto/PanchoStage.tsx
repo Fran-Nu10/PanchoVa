@@ -1,19 +1,25 @@
 'use client'
 
-import type { CSSProperties } from 'react'
 import type { Opcion } from '@/lib/data'
 import { Gotica, Manuscrito } from '@/components/ui/primitivos'
 
-/** Posiciones donde aterrizan los gustos sobre la foto. */
-const POSICIONES: readonly CSSProperties[] = [
-  { top: 36, left: 26 },
-  { top: 96, right: 20 },
-  { top: 168, left: 40 },
-]
+/** Geometría relativa: dónde aterriza cada gusto, en fracciones de la mesa. */
+const POSICIONES = [
+  { top: 0.144, left: 0.104 },
+  { top: 0.384, right: 0.08 },
+  { top: 0.672, left: 0.16 },
+] as const
+
+/** Alto de referencia con el que se diseñó la mesa en 390. */
+const ALTO_BASE = 250
 
 /**
  * La mesa de trabajo de PANCHOLAB: la foto del producto y los gustos elegidos
  * aterrizando encima como etiquetas manuscritas.
+ *
+ * Toda la geometría se deriva de `alto`, así que la misma pieza sirve para la
+ * franja de 250px de mobile y para la columna de 560px de desktop sin duplicar
+ * el componente ni inventar una segunda tabla de posiciones.
  *
  * La foto se define por su rol (el pancho), no por el archivo: cuando exista la
  * producción fotográfica con ingredientes aislados se reemplaza la capa sin
@@ -23,19 +29,24 @@ export function PanchoStage({
   seleccionados,
   opciones,
   foto,
-  alto = 250,
+  alto = ALTO_BASE,
 }: {
   seleccionados: readonly string[]
   opciones: readonly Opcion[]
   foto: string
   alto?: number
 }) {
+  const escala = alto / ALTO_BASE
+
   return (
     <div className="relative shrink-0 overflow-hidden bg-negro" style={{ height: alto }}>
       <span
         aria-hidden
-        className="absolute top-[-8px] left-[-20px] text-[86px] font-extrabold whitespace-nowrap uppercase"
+        className="pointer-events-none absolute font-extrabold whitespace-nowrap uppercase"
         style={{
+          top: -8 * escala,
+          left: -20 * escala,
+          fontSize: 86 * escala,
           color: 'transparent',
           WebkitTextStroke: '1px rgba(239,231,214,.1)',
           transform: 'rotate(-3deg)',
@@ -46,8 +57,11 @@ export function PanchoStage({
 
       {/* Recorte por máscara radial: el producto flota, no vive en una caja. */}
       <div
-        className="absolute top-4 left-1/2 h-[200px] w-[280px] -translate-x-1/2"
+        className="absolute left-1/2 -translate-x-1/2"
         style={{
+          top: 16 * escala,
+          width: 280 * escala,
+          height: 200 * escala,
           backgroundImage: `url('${foto}')`,
           backgroundSize: '135%',
           backgroundPosition: '50% 44%',
@@ -60,20 +74,32 @@ export function PanchoStage({
       {seleccionados.map((id, i) => {
         const opcion = opciones.find((o) => o.id === id)
         if (!opcion) return null
+        const pos = POSICIONES[i] ?? POSICIONES[0]
         return (
           <div
             key={id}
-            className="anim-aterrizaje absolute flex items-center gap-[6px]"
-            style={POSICIONES[i] ?? POSICIONES[0]}
+            className="anim-aterrizaje absolute flex items-center"
+            style={{
+              top: pos.top * alto,
+              ...('left' in pos ? { left: pos.left * alto } : { right: pos.right * alto }),
+              gap: 6 * escala,
+            }}
           >
             <span
               aria-hidden
-              className="h-[14px] w-[14px] border-[1.5px] border-hueso"
-              style={{ background: opcion.swatch, boxShadow: '2px 2px 0 rgba(0,0,0,.4)' }}
+              className="border-hueso"
+              style={{
+                width: 14 * escala,
+                height: 14 * escala,
+                borderWidth: 1.5 * escala,
+                borderStyle: 'solid',
+                background: opcion.swatch,
+                boxShadow: `${2 * escala}px ${2 * escala}px 0 rgba(0,0,0,.4)`,
+              }}
             />
             <Manuscrito
-              className="text-[15px] text-hueso"
-              style={{ textShadow: '0 2px 6px rgba(0,0,0,.85)' }}
+              className="text-hueso"
+              style={{ fontSize: 15 * escala, textShadow: '0 2px 6px rgba(0,0,0,.85)' }}
             >
               {opcion.nombre.toLowerCase()}
             </Manuscrito>
@@ -81,9 +107,13 @@ export function PanchoStage({
         )
       })}
 
-      <div className="absolute bottom-[10px] left-[18px] text-hueso">
-        <Gotica className="block text-[24px] text-mostaza">PANCHOLAB</Gotica>
-        <Manuscrito className="block text-[16px]">Ahora armalo vos.</Manuscrito>
+      <div className="absolute text-hueso" style={{ bottom: 10 * escala, left: 18 * escala }}>
+        <Gotica className="block text-mostaza" style={{ fontSize: 24 * escala }}>
+          PANCHOLAB
+        </Gotica>
+        <Manuscrito className="block" style={{ fontSize: 16 * escala }}>
+          Ahora armalo vos.
+        </Manuscrito>
       </div>
     </div>
   )

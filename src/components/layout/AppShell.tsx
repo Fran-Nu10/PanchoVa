@@ -6,30 +6,33 @@ import { MenuSheet } from './MenuSheet'
 import { CartSheet } from './CartSheet'
 
 /**
- * Marco de la aplicación.
+ * Marco de la aplicación — dos arquitecturas de scroll, no una estirada.
  *
- * Mobile 390×844 es la fuente del diseño, no una reducción de desktop: en un
- * teléfono la app ocupa el viewport completo. A partir de 430px se contiene en
- * una columna de 390 centrada sobre el fondo oscuro — el desktop 1440 tiene su
- * propia composición y no es este layout ensanchado.
+ * **Mobile (<1024px)** es la fuente del diseño: un marco de alto de viewport que
+ * no scrollea, con el header fijo arriba y regiones de scroll internas. Eso es
+ * lo que permite anclar la barra de precio al pie del marco. En pantallas
+ * anchas por debajo de `lg` el marco se contiene en una columna de 390.
  *
- * El header no scrollea y el contenido tiene su propia región de scroll: eso es
- * lo que permite anclar la barra de precio al pie en producto y configurador.
+ * **Desktop (≥1024px)** es un documento largo normal: el header pasa a
+ * `sticky`, el marco desaparece y el scroll vuelve a ser el de la página. El
+ * handoff 1440 es una página larga con nav pegajosa, no un frame.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex justify-center">
+    <div className="flex justify-center lg:block">
       <div
-        className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-papel text-tinta sm:my-6 sm:h-[844px] sm:max-w-[390px]"
+        className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-papel text-tinta sm:my-6 sm:h-[844px] sm:max-w-[390px] lg:my-0 lg:block lg:h-auto lg:max-w-none lg:overflow-visible"
         style={{ boxShadow: '0 30px 80px rgba(0,0,0,.6)' }}
       >
         <Header />
         {/*
-          `main` no scrollea: cada superficie define su propia región de scroll.
-          Así producto y configurador pueden anclar la barra de precio al pie
-          del marco en vez de dejarla al final de un scroll largo.
+          En mobile `main` no scrollea: cada superficie define su región de
+          scroll para poder anclar la barra de precio. En desktop se disuelve y
+          scrollea la página.
         */}
-        <main className="relative flex min-h-0 flex-1 flex-col">{children}</main>
+        <main className="relative flex min-h-0 flex-1 flex-col lg:block lg:min-h-0">
+          {children}
+        </main>
         <MenuSheet />
         <CartSheet />
       </div>

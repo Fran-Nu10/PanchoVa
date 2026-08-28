@@ -6,7 +6,7 @@
 | **Proyecto** | Pancho Va! Ecommerce Premium |
 | **Cliente objetivo** | Pancho Va! Uruguay (`@panchova_uy`) |
 | **Estado** | Fase 2 — Ecommerce flagship (implementación) |
-| **Última actualización** | 2026-08-28 |
+| **Última actualización** | 2026-08-28 (desktop 1440) |
 | **Repositorio** | `Fran-Nu10/PanchoVa` |
 | **Rama de desarrollo** | `claude/pancho-va-ecommerce-j17qq3` |
 
@@ -525,7 +525,7 @@ Se ubica en la raíz mientras no exista framework. Al scaffoldear la app se deci
 |---|---|---|---|
 | **0** | **Fundación** | Auditoría del repo, investigación acotada, documento rector, decision log, inventario de assets, lista de pedidos al dueño, alcance de la POC | **Aprobada** (2026-08-26) |
 | **1** | **Dirección visual + arquitectura de la POC** | Arquitectura exacta de las 7 escenas, qué ocurre visualmente en cada una, cómo se conectan, la transición crítica, assets por escena, estructura de componentes, criterios de éxito y riesgos técnicos. **Sin escribir código.** | **Aprobada** (2026-08-28) |
-| **2** | **Ecommerce flagship (implementación)** | Home de 15 secciones, carta, categoría, producto/configurador, Armá el tuyo, carrito, checkout, locales y Store. Absorbe las 7 escenas de la POC y lo que eran las Fases 3–5 | **En curso** — mobile 390 hecho; desktop 1440 pendiente |
+| **2** | **Ecommerce flagship (implementación)** | Home de 15 secciones, carta, categoría, producto/configurador, Armá el tuyo, carrito, checkout, locales y Store. Absorbe las 7 escenas de la POC y lo que eran las Fases 3–5 | **En curso** — mobile 390 y desktop 1440 hechos; tablet 768 pendiente |
 | 6 | Backend | Supabase, catálogo administrable, pedidos | No iniciada |
 | 7 | Pagos | Mercado Pago | No iniciada |
 | 8 | Administración | Pedidos, estados, productos, disponibilidad, promociones, métricas | No iniciada |
@@ -562,7 +562,7 @@ Documento de arquitectura de la POC, sin escribir código:
 
 ### 15.1.2 Ahora (Fase 2 — Ecommerce flagship)
 
-Implementación en código del diseño aprobado. Hecho: mobile 390 completo (home de 15 secciones, `/carta`, `/carta/[categoria]`, `/producto/[slug]`, `/arma-el-tuyo`, carrito, `/checkout`, `/locales`, `/store`). Pendiente: desktop 1440 y tablet.
+Implementación en código del diseño aprobado. Hecho: mobile 390 y desktop 1440 completos (home de 15 secciones, `/carta`, `/carta/[categoria]`, `/producto/[slug]`, `/arma-el-tuyo`, carrito, `/checkout`, `/locales`, `/store`). Pendiente: tablet 768.
 
 Las siete escenas de §15.2 siguen siendo el corazón de la experiencia, pero ya no viven en una ruta única.
 

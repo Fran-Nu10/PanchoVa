@@ -131,6 +131,13 @@ export function Polaroid({
   cintas = 'ambas',
   className = '',
   padding = '11px 11px 34px',
+  /**
+   * Clases del papel. Cuando viene, reemplaza a `padding` y `sombra` — es la
+   * única forma de que la polaroid escale entre 390 y 1440, porque un estilo
+   * inline no puede llevar breakpoint.
+   */
+  papelClassName,
+  captionClassName = 'bottom-[8px] left-[15px] text-[15px]',
 }: {
   children: ReactNode
   caption?: ReactNode
@@ -139,13 +146,19 @@ export function Polaroid({
   cintas?: 'ambas' | 'izquierda' | 'ninguna'
   className?: string
   padding?: string
+  papelClassName?: string
+  captionClassName?: string
 }) {
+  const estiloPapel: CSSProperties = papelClassName
+    ? { background: '#F6F0E2' }
+    : { background: '#F6F0E2', padding, boxShadow: sombra }
+
   return (
     <div className={`relative ${className}`} style={{ transform: `rotate(${rotacion}deg)` }}>
-      <div style={{ background: '#F6F0E2', padding, boxShadow: sombra }}>
+      <div className={papelClassName} style={estiloPapel}>
         {children}
         {caption ? (
-          <Manuscrito className="absolute bottom-[8px] left-[15px] text-[15px] text-[#1a1712]">
+          <Manuscrito className={`absolute text-[#1a1712] ${captionClassName}`}>
             {caption}
           </Manuscrito>
         ) : null}
@@ -153,18 +166,47 @@ export function Polaroid({
       {cintas !== 'ninguna' ? (
         <div
           aria-hidden
-          className="absolute top-[-10px] left-[32px] h-[19px] w-[62px]"
+          className="absolute top-[-10px] left-[32px] h-[19px] w-[62px] lg:top-[-13px] lg:left-[60px] lg:h-[26px] lg:w-[90px]"
           style={{ background: 'rgba(228,217,192,.8)', transform: 'rotate(-7deg)' }}
         />
       ) : null}
       {cintas === 'ambas' ? (
         <div
           aria-hidden
-          className="absolute top-[-9px] right-[30px] h-[19px] w-[62px]"
+          className="absolute top-[-9px] right-[30px] h-[19px] w-[62px] lg:top-[-12px] lg:right-[56px] lg:h-[26px] lg:w-[90px]"
           style={{ background: 'rgba(228,217,192,.8)', transform: 'rotate(6deg)' }}
         />
       ) : null}
     </div>
+  )
+}
+
+/**
+ * Texto fantasma de fondo: la palabra enorme en contorno que da profundidad a
+ * las secciones. En desktop crece muchísimo — es uno de los recursos que hace
+ * que 1440 no se sienta como mobile ensanchado.
+ */
+export function Fantasma({
+  children,
+  className = '',
+  trazo = 'rgba(26,23,18,.09)',
+  grosor = '1px',
+  style,
+}: {
+  children: ReactNode
+  className?: string
+  trazo?: string
+  grosor?: string
+  style?: CSSProperties
+}) {
+  return (
+    <span
+      aria-hidden
+      className={`pointer-events-none absolute font-extrabold whitespace-nowrap uppercase ${className}`}
+      style={{ color: 'transparent', WebkitTextStroke: `${grosor} ${trazo}`, ...style }}
+    >
+      {children}
+    </span>
   )
 }
 

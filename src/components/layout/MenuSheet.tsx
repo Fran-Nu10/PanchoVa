@@ -19,7 +19,7 @@ export function MenuSheet() {
 
   return (
     <div
-      className="anim-fade-in absolute inset-0 z-70 flex flex-col px-6 py-5 text-hueso"
+      className="anim-fade-in absolute inset-0 z-70 flex flex-col px-6 py-5 text-hueso lg:hidden"
       style={{ background: 'rgba(13,11,8,.97)' }}
     >
       <div className="flex items-center justify-between">

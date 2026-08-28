@@ -39,7 +39,7 @@ central, feature, regla UX o cambio de alcance.
 
 4. **Fases:** no se pasa de una fase a la siguiente sin aprobación explícita.
    Fase actual: **2 — Ecommerce flagship (implementación)**, aprobada el 2026-08-28.
-   Mobile 390 implementado; el desktop 1440 es el siguiente paso. Backend, pagos,
+   Mobile 390 y desktop 1440 implementados; tablet 768 es el siguiente paso. Backend, pagos,
    administración y delivery (Fases 6–9) siguen sin aprobar: no se empiezan.
 
 5. **Stack aprobado:** Next.js · TypeScript estricto · Tailwind CSS · Motion.

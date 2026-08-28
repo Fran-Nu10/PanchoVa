@@ -168,6 +168,23 @@
 
 @layer components {
   /*
+   * Ancho de contenido. 390 respira a 22px; 1440 a 72px, que es la medida del
+   * handoff desktop y la que define su espacio negativo.
+   */
+  .contenedor {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: 22px;
+  }
+
+  @media (min-width: 1024px) {
+    .contenedor {
+      padding-inline: 72px;
+    }
+  }
+
+  /*
    * CTA físico: la sombra dura se hunde al presionar. Un botón plano sin este
    * feedback no pertenece al sistema.
    */

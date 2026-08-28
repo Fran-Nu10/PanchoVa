@@ -33,6 +33,36 @@ PANCHOLAB insignia · Panchos · Editorial de marca · Salchichas · Combos (tic
 Pollo · Papas (quick-add) · Segundo momento interactivo · Postres/Bebidas ·
 Teaser Store · Mundo Pancho Va! · Retiro-Delivery + footer póster.
 
+## Breakpoints: dos composiciones, un solo código
+
+`lg` (1024px) es el interruptor. Por debajo manda el diseño 390; por encima, el
+1440. **No comparten layout**: el handoff desktop es mosaico, splits, columnas
+pegajosas y tipografía monumental, no la versión ancha del mobile.
+
+Lo que sí comparten: datos, componentes, tokens, motion y reglas de producto.
+
+Tres arquitecturas cambian de verdad entre breakpoints:
+
+| Qué | Mobile (<1024) | Desktop (≥1024) |
+|---|---|---|
+| Marco (`AppShell`) | Alto de viewport, no scrollea; el scroll vive en cada superficie | Documento largo normal; el header pasa a `sticky` |
+| Navegación | Hamburguesa → menú full-screen | Nav horizontal en el header + buscador inline |
+| Carrito | Bottom sheet | Drawer lateral derecho de 440px, a alto completo |
+| Barra de precio | Anclada al pie del marco | `sticky` al pie de la columna de configuración |
+
+Cuando una sección necesita dos estructuras distintas se usan, por este orden:
+
+1. **Utilidades responsivas** sobre el mismo markup (lo más común).
+2. **Colocación explícita en grilla** (`lg:col-start-*` / `lg:row-start-*`) cuando
+   cambia el orden visual — así el encabezado de Panchos no se duplica.
+3. **`display: contents`** cuando un envoltorio debe existir sólo en un
+   breakpoint (Salchichas, Mundo Pancho Va!, el hero de Store).
+4. **Markup duplicado** sólo en la tira/mosaico de categorías, donde las dos
+   composiciones no comparten nada estructural.
+
+Ninguna página está duplicada. `StoreDrop` es un único componente que sirve a la
+vez a `/store` y a la sección Store de la home desktop.
+
 ## Diferencia deliberada con el prototipo: rutas reales
 
 El `.dc.html` es una sola pantalla con enrutado por estado, porque el medio de
@@ -124,11 +154,29 @@ En `src/components/producto/useConfigurador.ts` — son reglas, no estilo:
 - Los **marcos punteados** son huecos de contenido (`ImageSlot`): salchichas, pollo,
   bebidas, postres, memes, los seis mockups de merch y el lookbook.
 
+## Desviaciones respecto al handoff desktop
+
+El archivo `Pancho Va Flagship 1440.dc.html` **sólo cubre la home**. Su README lo
+dice: las páginas internas en desktop quedaban como próximo paso. Por lo tanto:
+
+- **Home 1440:** reproducida del handoff (proporciones, grillas, splits, escalas
+  tipográficas, sticky, overlaps y fantasmas).
+- **Carta, categoría, producto, armá-el-tuyo, checkout y locales en desktop:**
+  **no existen en el handoff**. Están diseñadas acá extendiendo el lenguaje que
+  el handoff establece para 1440 (contenedor de 1440 con 72px de aire, splits
+  55/45, columnas pegajosas, tipografía monumental). Son propuestas: si el
+  diseño quiere otra cosa, se cambian sin tocar la lógica.
+- **Carrito en desktop:** el handoff no lo define. Se resolvió como drawer
+  lateral derecho porque una hoja inferior sobre una página larga tapa media
+  composición y obliga a scrollear dos cosas a la vez.
+- **Store en la home desktop:** el handoff la despliega entera dentro de la home
+  (no un teaser). Se comparte el componente con `/store` en vez de duplicarla.
+- **Nav de desktop:** el handoff usa anclas (`#carta`, `#store`) porque es una
+  sola pantalla. Acá apuntan a las rutas reales.
+
 ## Pendiente
 
-1. **Desktop 1440** — composiciones anchas propias (`Pancho Va Flagship 1440.dc.html`).
-   No es este layout ensanchado.
-2. Tablet ~768: extrapolar manteniendo mobile como ancla hasta 768.
-3. Búsqueda real en `/carta` (hoy es foundation visual: necesita el catálogo oficial).
-4. Fotografía de producción, sobre todo **ingredientes aislados y recortables** —
+1. Tablet ~768: extrapolar manteniendo mobile como ancla hasta 768.
+2. Búsqueda real en `/carta` (hoy es foundation visual: necesita el catálogo oficial).
+3. Fotografía de producción, sobre todo **ingredientes aislados y recortables** —
    sin eso la construcción por capas no pasa de swatches de color.

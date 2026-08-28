@@ -13,6 +13,10 @@ import { Cta, DentadoTicket, Gotica, Manuscrito, sombraDura } from '@/components
  * No hay pasarela ni backend: confirmar no genera un pedido real. Está rotulado
  * como demo en pantalla a propósito. Lo que sí es definitivo es la estructura:
  * invitado sin cuenta, entrega, pago, resumen y un CTA final inequívoco.
+ *
+ * En desktop se parte en dos: los pasos a la izquierda y el resumen del pedido
+ * pegajoso a la derecha, para que el total y el CTA nunca se vayan de pantalla
+ * mientras completás los datos.
  */
 export default function CheckoutPage() {
   const router = useRouter()
@@ -22,25 +26,25 @@ export default function CheckoutPage() {
   if (confirmado) {
     return (
       <Superficie>
-        <div className="flex flex-col items-center px-[30px] py-10">
+        <div className="contenedor flex flex-col items-center py-10 lg:py-24">
           <div
-            className="anim-aterrizaje relative w-full bg-papel-claro px-5 py-[22px]"
+            className="anim-aterrizaje relative w-full bg-papel-claro px-5 py-[22px] lg:max-w-[560px] lg:px-10 lg:py-10"
             style={{ boxShadow: sombraDura(6, 8) }}
           >
             <DentadoTicket posicion="arriba" />
             <div className="border-b-[1.5px] border-dashed border-metal pb-3 text-center">
-              <Gotica className="block text-[30px]">Pancho va!</Gotica>
+              <Gotica className="block text-[30px] lg:text-[44px]">Pancho va!</Gotica>
               <p className="text-[10px] tracking-[3px] text-metal-oscuro">
                 COMPROBANTE DE PEDIDO · DEMO
               </p>
             </div>
             <Manuscrito
-              className="my-[18px] block text-center text-[34px]"
+              className="my-[18px] block text-center text-[34px] lg:my-7 lg:text-[56px]"
               style={{ transform: 'rotate(-2deg)' }}
             >
               ¡VA!
             </Manuscrito>
-            <p className="text-center text-[17px] font-bold">Tu pedido entró a la cocina.</p>
+            <p className="text-center text-[17px] font-bold lg:text-[22px]">Tu pedido entró a la cocina.</p>
             <p className="mt-1 text-center text-[13px] text-metal-oscuro">
               seguimiento y tiempos [PENDIENTE DE DEFINICIÓN OPERATIVA]
             </p>
@@ -89,21 +93,26 @@ export default function CheckoutPage() {
     )
   }
 
-  const campo = 'w-full border-[1.5px] border-tinta bg-papel-claro px-3 py-[13px] text-[16px] text-tinta outline-none'
+  const campo =
+    'w-full border-[1.5px] border-tinta bg-papel-claro px-3 py-[13px] text-[16px] text-tinta outline-none lg:px-4 lg:py-4 lg:text-[18px]'
 
   return (
     <Superficie>
-      <div className="px-[22px] pt-[18px] pb-[30px]">
+      <div className="contenedor pt-[18px] pb-[30px] lg:grid lg:grid-cols-[1fr_460px] lg:items-start lg:gap-16 lg:pt-10 lg:pb-24">
         <button
           type="button"
           onClick={() => setCartOpen(true)}
-          className="text-[13px] font-bold tracking-[1.5px] text-metal-oscuro"
+          className="text-[13px] font-bold tracking-[1.5px] text-metal-oscuro hover:text-salsa lg:col-span-2 lg:text-[14px]"
         >
           ← TU PEDIDO
         </button>
-        <h1 className="mt-2 text-[38px] leading-none font-extrabold uppercase">Checkout</h1>
+        <h1 className="mt-2 text-[38px] leading-none font-extrabold uppercase lg:col-span-2 lg:mt-3 lg:mb-6 lg:text-[72px]">
+          Checkout
+        </h1>
 
-        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px]">1 · TUS DATOS</h2>
+        <div className="lg:col-start-1">
+
+        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px] lg:mt-8 lg:text-[22px]">1 · TUS DATOS</h2>
         <div className="mt-[10px] flex flex-col gap-[10px]">
           <input className={campo} placeholder="nombre" aria-label="Nombre" autoComplete="name" />
           <input
@@ -118,7 +127,7 @@ export default function CheckoutPage() {
           sin cuenta, sin vueltas — comprás como invitado
         </p>
 
-        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px]">2 · ENTREGA</h2>
+        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px] lg:mt-8 lg:text-[22px]">2 · ENTREGA</h2>
         <div className="mt-[10px] flex gap-[10px]">
           {botonEntrega('retiro', 'RETIRO', 'Bvr. España 2140 bis')}
           {botonEntrega(
@@ -135,7 +144,7 @@ export default function CheckoutPage() {
           />
         ) : null}
 
-        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px]">3 · PAGO</h2>
+        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px] lg:mt-8 lg:text-[22px]">3 · PAGO</h2>
         <div className="mt-[10px] flex items-center justify-between border-[1.5px] border-tinta bg-papel-claro px-3 py-[13px]">
           <span className="text-[16px] font-bold">Mercado Pago</span>
           <span className="text-[11px] tracking-[1px] text-metal-oscuro">
@@ -143,7 +152,10 @@ export default function CheckoutPage() {
           </span>
         </div>
 
-        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px]">TU PEDIDO</h2>
+        </div>
+
+        <div className="lg:col-start-2 lg:row-start-3 lg:sticky lg:top-[104px]">
+        <h2 className="mt-5 text-[16px] font-extrabold tracking-[1px] lg:mt-0 lg:text-[22px]">TU PEDIDO</h2>
         <div
           className="mt-[10px] bg-papel-claro px-[14px] py-3"
           style={{ boxShadow: sombraDura(4, 5, 'rgba(26,23,18,.18)') }}
@@ -179,6 +191,7 @@ export default function CheckoutPage() {
         <p className="mt-2 text-center text-[11px] tracking-[1.5px] text-metal-oscuro">
           DEMO · NO GENERA UN PEDIDO REAL
         </p>
+        </div>
       </div>
     </Superficie>
   )

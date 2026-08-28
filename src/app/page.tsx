@@ -21,6 +21,7 @@ import {
   MundoPanchoVa,
   StoreTeaser,
 } from '@/components/home/SeccionesMarca'
+import { StoreDrop } from '@/components/store/StoreDrop'
 
 /**
  * Home flagship — 15 secciones.
@@ -31,6 +32,12 @@ import {
  * desaparece de vista — el usuario no debería olvidar que puede comprar.
  *
  * PANCHOLAB es la interacción insignia (S5 y S12), no todo el sitio.
+ *
+ * El orden es el mismo en 390 y 1440; lo que cambia es la composición de cada
+ * sección y dos agrupamientos que sólo existen en desktop:
+ *
+ *  - el bloque interactivo comparte fila con bebidas/postres (58% / 42%);
+ *  - el teaser de Store se reemplaza por el drop completo.
  */
 export default function HomePage() {
   return (
@@ -45,10 +52,21 @@ export default function HomePage() {
       <CombosTicket />
       <Pollo />
       <Papas />
-      <SegundoInteractivo />
-      <PostresBebidas />
+
+      {/* En desktop estas dos secciones se leen juntas; en mobile van una tras otra. */}
+      <div className="lg:flex lg:items-stretch">
+        <SegundoInteractivo />
+        <PostresBebidas />
+      </div>
+
       <StoreTeaser />
       <MundoPanchoVa />
+
+      {/* La home desktop despliega la Store entera; en mobile queda el teaser. */}
+      <div className="hidden lg:block">
+        <StoreDrop />
+      </div>
+
       <Fulfillment />
       <FooterPoster />
     </Superficie>

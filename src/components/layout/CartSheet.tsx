@@ -6,7 +6,13 @@ import { PRECIO_PENDIENTE } from '@/lib/data'
 import { Cta, Manuscrito, QtyStepper } from '@/components/ui/primitivos'
 
 /**
- * Tu pedido — bottom sheet.
+ * Tu pedido.
+ *
+ * Mobile: bottom sheet, que es lo que se siente nativo con el pulgar.
+ * Desktop: drawer lateral derecho de 440px a alto completo — con el cursor y
+ * una página larga detrás, una hoja que sube desde abajo tapa la mitad de la
+ * composición y obliga a scrollear dos cosas a la vez. El drawer deja el
+ * catálogo visible al costado mientras editás el pedido.
  *
  * Un pancho y una remera conviven acá: el merch de PANCHOVA STORE comparte
  * estas mismas líneas, no hay un carrito paralelo.
@@ -28,13 +34,13 @@ export function CartSheet() {
         type="button"
         aria-label="Cerrar el pedido"
         onClick={() => setCartOpen(false)}
-        className="anim-fade-in absolute inset-0 z-80"
+        className="anim-fade-in fixed inset-0 z-80"
         style={{ background: 'rgba(13,11,8,.6)' }}
       />
       <div
         role="dialog"
         aria-label="Tu pedido"
-        className="anim-sheet-up absolute right-0 bottom-0 left-0 z-81 flex max-h-[640px] flex-col bg-papel"
+        className="anim-sheet-up fixed right-0 bottom-0 left-0 z-81 flex max-h-[640px] flex-col bg-papel lg:top-0 lg:left-auto lg:h-dvh lg:max-h-none lg:w-[440px] lg:animate-none"
         style={{ boxShadow: '0 -18px 50px rgba(0,0,0,.45)' }}
       >
         <div className="flex items-center justify-between border-b-[1.5px] border-[rgba(26,23,18,.2)] px-5 pt-[14px] pb-[10px]">
