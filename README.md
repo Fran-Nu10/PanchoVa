@@ -47,4 +47,15 @@ resuelto — hasta 1024 se aplica el diseño mobile.
 - Nunca inventar información comercial. Sin confirmación → `[PENDIENTE DE CONFIRMAR]`.
 - Los assets reales de Pancho Va! tienen prioridad absoluta. Ver [`assets/README.md`](assets/README.md).
 - Toda decisión estructural se registra en el Decision Log del documento rector.
-- Rama de desarrollo: `claude/pancho-va-ecommerce-j17qq3`.
+
+## Git
+
+**`main` es la rama canónica.** No se desarrolla directamente sobre ella: cada feature o
+fix parte de `main`, vive en una rama nueva donde se implementa y se valida, y se integra
+a `main` cuando está aprobada.
+
+Las ramas `claude/pancho-va-ecommerce-j17qq3`, `design/flagship-390-implementation` y
+`design/flagship-1440-implementation` quedan como **checkpoints históricos**: no son ramas
+activas ni base para trabajo nuevo.
+
+Reglas completas en [`CLAUDE.md`](CLAUDE.md).

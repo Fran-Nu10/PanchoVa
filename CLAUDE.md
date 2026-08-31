@@ -55,7 +55,25 @@ central, feature, regla UX o cambio de alcance.
 
 ## Git
 
-- Desarrollo en la rama `claude/pancho-va-ecommerce-j17qq3`. No trabajar sobre `main`.
+- **`main` es la rama canónica y la fuente de verdad del código.** Todo parte de ahí.
+
+- **No se desarrolla directamente sobre `main`.** Cada feature o fix:
+
+  1. parte de `main` al día (`git switch main && git pull`);
+  2. vive en una rama nueva y descriptiva (`feat/…`, `fix/…`, `docs/…`);
+  3. se implementa y se valida ahí — `npm run build`, `npm run lint`, `npm run typecheck`;
+  4. se integra a `main` recién cuando está aprobada, y sólo si se pide explícitamente.
+
+  Única excepción: una corrección de documentación fundacional acordada de antemano.
+
+- **Ramas históricas — no son ramas de trabajo.** `claude/pancho-va-ecommerce-j17qq3`,
+  `design/flagship-390-implementation` y `design/flagship-1440-implementation` quedan
+  congeladas como checkpoints del diseño aprobado. No se desarrolla sobre ellas, no se
+  usan como base de ramas nuevas y no se borran sin pedido explícito.
+
 - `git status` antes de editar.
+
+- **Nunca force push ni reescritura de historia**, y menos sobre `main`.
+
 - No hacer merge, abrir PR, borrar trabajo, reemplazar arquitectura, refactorizar en grande,
   agregar features ni modificar contenido real fuera del alcance solicitado.
